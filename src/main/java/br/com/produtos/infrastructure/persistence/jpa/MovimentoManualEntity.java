@@ -1,0 +1,55 @@
+package br.com.produtos.infrastructure.persistence.jpa;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "MOVIMENTO_MANUAL")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@IdClass(MovimentoManualId.class)
+public class MovimentoManualEntity {
+
+        @Id
+        @Column(name = "DAT_MES", nullable = false)
+        private Integer mes;
+
+        @Id
+        @Column(name = "DAT_ANO", nullable = false)
+        private Integer ano;
+
+        @Id
+        @Column(name = "NUM_LANCAMENTO", nullable = false)
+        private Long numeroLancamento;
+
+        @Column(name = "COD_PRODUTO", length = 4, nullable = false)
+        private String codigoProduto;
+
+        @Column(name = "COD_COSIF", length = 11, nullable = false)
+        private String codigoCosif;
+
+        @Column(name = "DES_DESCRICAO", length = 50)
+        private String descricao;
+
+        @Column(name = "DAT_MOVIMENTO")
+        private LocalDate dataMovimento;
+
+        @Column(name = "COD_USUARIO", length = 15)
+        private String usuario;
+
+        @Column(name = "VAL_VALOR", precision = 18, scale = 2)
+        private BigDecimal valor;
+
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumns({
+                @JoinColumn(name = "COD_PRODUTO", referencedColumnName = "COD_PRODUTO", insertable = false, updatable = false),
+                @JoinColumn(name = "COD_COSIF", referencedColumnName = "COD_COSIF", insertable = false, updatable = false)
+        })
+        private ProdutoCosifEntity produtoCosif;
+}
