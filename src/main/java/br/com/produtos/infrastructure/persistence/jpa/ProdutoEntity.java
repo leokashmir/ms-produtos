@@ -16,9 +16,9 @@ public class ProdutoEntity {
         @Column(name = "COD_PRODUTO", length = 4, nullable = false)
         private String codigo;
 
-        @Column(name = "DES_PRODUTO", length = 30)
+        @Column(name = "DES_PRODUTO", length = 30, nullable = false)
         private String descricao;
 
-        @Column(name = "STA_STATUS", length = 1)
-        private String status;
+        @Column(name = "STA_STATUS", length = 1,nullable = false)
+        private char status;
 }

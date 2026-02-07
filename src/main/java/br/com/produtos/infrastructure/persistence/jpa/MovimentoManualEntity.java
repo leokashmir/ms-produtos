@@ -34,16 +34,16 @@ public class MovimentoManualEntity {
         @Column(name = "COD_COSIF", length = 11, nullable = false)
         private String codigoCosif;
 
-        @Column(name = "DES_DESCRICAO", length = 50)
+        @Column(name = "DES_DESCRICAO", length = 50, nullable = false)
         private String descricao;
 
-        @Column(name = "DAT_MOVIMENTO")
+        @Column(name = "DAT_MOVIMENTO", nullable = false )
         private LocalDate dataMovimento;
 
-        @Column(name = "COD_USUARIO", length = 15)
+        @Column(name = "COD_USUARIO", length = 15, nullable = false)
         private String usuario;
 
-        @Column(name = "VAL_VALOR", precision = 18, scale = 2)
+        @Column(name = "VAL_VALOR", precision = 18, scale = 2, nullable = false)
         private BigDecimal valor;
 
         @ManyToOne(fetch = FetchType.LAZY)

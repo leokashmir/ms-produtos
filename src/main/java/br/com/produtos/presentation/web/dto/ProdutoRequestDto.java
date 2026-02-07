@@ -26,7 +26,7 @@ public record ProdutoRequestDto(
         String codigoProduto,
 
         @NotBlank(message = "Código COSIF é obrigatório")
-        @Size(min = 11, max = 11, message = "Código COSIF deve ter 11 caracteres")
+        @Size(min = 3, max = 11, message = "Código COSIF deve ter entre 3 e  11 caracteres")
         @Pattern(regexp = "^[A-Z0-9]{11}$", message = "Código COSIF deve conter apenas letras maiúsculas e números")
         String codigoCosif,
 

@@ -1,0 +1,336 @@
+{
+	"info": {
+		"_postman_id": "ms-produtos-api-collection",
+		"name": "MS Produtos API",
+		"description": "Coleção de endpoints da API de Produtos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Produtos",
+			"item": [
+				{
+					"name": "Criar Produto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"descricaoProduto\": \"Produto Teste 01\",\n  \"status\": \"A\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/produtos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Produtos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/produtos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Produto por Código",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/:codigo",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								":codigo"
+							],
+							"variable": [
+								{
+									"key": "codigo",
+									"value": "PR01"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Produto",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"descricaoProduto\": \"Produto Atualizado\",\n  \"status\": \"A\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/:codigo",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								":codigo"
+							],
+							"variable": [
+								{
+									"key": "codigo",
+									"value": "PR01"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Produtos COSIF",
+			"item": [
+				{
+					"name": "Criar COSIF para Produto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigoCosif\": \"PR010000001\",\n  \"codigoClassificacao\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/:codigoProduto/cosif",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								":codigoProduto",
+								"cosif"
+							],
+							"variable": [
+								{
+									"key": "codigoProduto",
+									"value": "PR01"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar COSIF",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/:codigoProduto/cosif",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								":codigoProduto",
+								"cosif"
+							],
+							"variable": [
+								{
+									"key": "codigoProduto",
+									"value": "PR01"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar COSIF",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigoCosif\": \"PR010000001\",\n  \"codigoClassificacao\": \"654321\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/:codigoProduto/cosif/:codigoCosif",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								":codigoProduto",
+								"cosif",
+								":codigoCosif"
+							],
+							"variable": [
+								{
+									"key": "codigoProduto",
+									"value": "PR01"
+								},
+								{
+									"key": "codigoCosif",
+									"value": "PR010000001"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar COSIF",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/:codigoProduto/cosif/:codigoCosif",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								":codigoProduto",
+								"cosif",
+								":codigoCosif"
+							],
+							"variable": [
+								{
+									"key": "codigoProduto",
+									"value": "PR01"
+								},
+								{
+									"key": "codigoCosif",
+									"value": "PR010000001"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Movimento Manual",
+			"item": [
+				{
+					"name": "Incluir Movimento Manual",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mes\": 2,\n  \"ano\": 2024,\n  \"numeroLancamento\": 1,\n  \"codigoProduto\": \"PR01\",\n  \"codigoCosif\": \"PR010000001\",\n  \"descricao\": \"Movimento de teste\",\n  \"valor\": 1500.50\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/movimento-manual",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								"movimento-manual"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Movimentos Manuais",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/produtos/movimento-manual",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"produtos",
+								"movimento-manual"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
