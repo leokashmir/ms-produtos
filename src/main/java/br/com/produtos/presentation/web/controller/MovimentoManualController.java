@@ -50,4 +50,10 @@ public class MovimentoManualController {
                         .toList();
                 return ResponseEntity.ok(responses);
         }
+
+        @DeleteMapping("/{ano}/{mes}/{numeroLancamento}/{codigoProduto}/{codigoCosif}")
+        public ResponseEntity<Void> excluirMovimentoManual(@PathVariable Integer ano, @PathVariable Integer mes, @PathVariable Long numeroLancamento, @PathVariable String codigoProduto, @PathVariable String codigoCosif) {
+                movimentoManualService.excluirMovimentoManual(ano, mes, numeroLancamento, codigoProduto, codigoCosif);
+                return ResponseEntity.ok().build();
+        }
 }

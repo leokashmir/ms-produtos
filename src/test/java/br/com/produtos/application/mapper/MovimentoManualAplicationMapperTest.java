@@ -9,6 +9,7 @@ import org.mapstruct.factory.Mappers;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,7 +34,7 @@ class MovimentoManualAplicationMapperTest {
                 .codigoProduto("PROD01")
                 .codigoCosif("COSIF123456")
                 .descricao("Movimento manual de teste")
-                .dataMovimento(LocalDate.of(2024, 12, 15))
+                .dataMovimento(LocalDateTime.of(2024, 12, 15, 10, 30))
                 .usuario("SYSTEM")
                 .valor(new BigDecimal("1500.50"))
                 .build();
@@ -133,7 +134,7 @@ class MovimentoManualAplicationMapperTest {
                 .codigoProduto("PROD03")
                 .codigoCosif("COSIF345678")
                 .descricao("Teste bidirecional")
-                .dataMovimento(LocalDate.of(2024, 10, 10))
+                .dataMovimento(LocalDateTime.of(2024, 10, 10, 10, 30))
                 .usuario("ADMIN")
                 .valor(new BigDecimal("3000.00"))
                 .build();

@@ -1,15 +1,18 @@
 package br.com.produtos.infrastructure.persistence.repository;
 
+import br.com.produtos.application.dto.ProdutoDTO;
 import br.com.produtos.domain.produto.Produto;
 import br.com.produtos.domain.produto.repository.ProdutoInterface;
 import br.com.produtos.infrastructure.persistence.adapter.ProdutoJpaRepository;
 import br.com.produtos.infrastructure.persistence.jpa.ProdutoEntity;
 import br.com.produtos.infrastructure.persistence.mapper.ProdutoMapper;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 
 @Repository
@@ -49,5 +52,13 @@ public class ProdutoRepositoryImpl implements ProdutoInterface  {
         @Override
         public void deletar(String codigo) {
                 produtoRepository.deleteById(codigo);
+        }
+
+        @Override
+        public Optional<List<Produto>> buscarProdutoPorListaDeCodigos(Set<String> codigos) {
+                List<ProdutoEntity> entities = produtoRepository.findByCodigoIn(codigos, Sort.by(Sort.Direction.ASC, "codigo"));
+                return Optional.of(entities.stream()
+                        .map(produtoMapper::toDomain)
+                        .toList());
         }
 }

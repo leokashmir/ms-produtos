@@ -150,13 +150,13 @@ class ProdutoServiceTest {
 
     @Test
     @DisplayName("Deve buscar produto por código com sucesso")
-    void deveBuscarProdutoPorCodigoComSucesso() {
+    void deveBuscarProdutoCodigoPorCodigoComSucesso() {
         // Arrange
         when(produtoInterface.buscarPorCodigo("PR01")).thenReturn(Optional.of(produto));
         when(produtoAplicationMapper.toDTO(produto)).thenReturn(produtoDTO);
 
         // Act
-        ProdutoDTO resultado = produtoService.buscarProduto("PR01");
+        ProdutoDTO resultado = produtoService.buscarProdutoCodigo("PR01");
 
         // Assert
         assertNotNull(resultado);
@@ -169,13 +169,13 @@ class ProdutoServiceTest {
 
     @Test
     @DisplayName("Deve lançar exceção ao buscar produto inexistente")
-    void deveLancarExcecaoAoBuscarProdutoInexistente() {
+    void deveLancarExcecaoAoBuscarProdutoCodigoInexistente() {
         // Arrange
         when(produtoInterface.buscarPorCodigo("PR99")).thenReturn(Optional.empty());
 
         // Act & Assert
         assertThrows(NoSuchElementException.class, () -> {
-            produtoService.buscarProduto("PR99");
+            produtoService.buscarProdutoCodigo("PR99");
         });
 
         verify(produtoInterface, times(1)).buscarPorCodigo("PR99");

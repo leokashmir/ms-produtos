@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/produtos/{codigoProduto}/cosif")
+@RequestMapping("/api/produtos/cosif")
 @RequiredArgsConstructor
 @Tag(name = "Produtos COSIF", description = "Operações relacionadas aos códigos COSIF dos produtos")
 public class ProdutoCosifController {
@@ -26,11 +26,9 @@ public class ProdutoCosifController {
 
     @PostMapping
     public ResponseEntity<ProdutoCosifResponse> criar(
-            @PathVariable String codigoProduto,
             @Valid @RequestBody CosifRequest request) {
 
         ProdutoCosifDTO dto = ProdutoCosifDTO.builder()
-                .codigoProduto(codigoProduto)
                 .codigoCosif(request.codigoCosif())
                 .classificacao(request.codigoClassificacao())
                 .status(Status.A)
@@ -53,7 +51,7 @@ public class ProdutoCosifController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
-    @PutMapping("/{codigoCosif}")
+    @PutMapping("/{codigoProduto}/{codigoCosif}")
     public ResponseEntity<ProdutoCosifResponse> atualizar(
             @PathVariable String codigoProduto,
             @PathVariable String codigoCosif,
@@ -71,7 +69,7 @@ public class ProdutoCosifController {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
-    @DeleteMapping("/{codigoCosif}")
+    @DeleteMapping("/{codigoProduto}/{codigoCosif}")
     public ResponseEntity<Void> deletar(
             @PathVariable String codigoProduto,
             @PathVariable String codigoCosif) {

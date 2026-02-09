@@ -10,4 +10,5 @@ public interface ProdutoCosifInterface {
         ProdutoCosif salvar(ProdutoCosif produtoCosif);
         void deletar(String produtoCodigo, String cosifCodigo);
         ProdutoCosif buscar(String produtoCodigo, String cosifCodigo);
+        boolean buscarPorCodigoProdutoECodigoCosif(String codProduto, String codigoCosif);
 }

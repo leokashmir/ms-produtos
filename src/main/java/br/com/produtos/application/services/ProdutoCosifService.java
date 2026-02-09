@@ -54,4 +54,8 @@ public class ProdutoCosifService {
         public void deletarProdutoCosif(String produtoCodigo, String cosifCodigo) {
                 produtoCosifInterface.deletar(produtoCodigo, cosifCodigo);
         }
+
+        public boolean buscarPorCodigoProdutoECodigoCosif(String codProduto, String codigoCosif) {
+                return produtoCosifInterface.buscarPorCodigoProdutoECodigoCosif(codProduto, codigoCosif);
+        }
 }

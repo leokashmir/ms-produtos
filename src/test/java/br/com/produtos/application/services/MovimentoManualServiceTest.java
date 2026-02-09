@@ -16,6 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 
@@ -59,7 +60,7 @@ class MovimentoManualServiceTest {
                 .codigoProduto("PR01")
                 .codigoCosif("COSIF001")
                 .descricao("Movimento Manual Teste")
-                .dataMovimento(LocalDate.now())
+                .dataMovimento(LocalDateTime.now())
                 .usuario("SYSTEM")
                 .valor(new BigDecimal("1500.00"))
                 .build();
@@ -160,7 +161,7 @@ class MovimentoManualServiceTest {
                 .codigoProduto("PR02")
                 .codigoCosif("COSIF002")
                 .descricao("Movimento Manual Teste 2")
-                .dataMovimento(LocalDate.now())
+                .dataMovimento(LocalDateTime.now())
                 .usuario("SYSTEM")
                 .valor(new BigDecimal("2500.00"))
                 .build();
@@ -177,7 +178,7 @@ class MovimentoManualServiceTest {
 
         List<MovimentoManual> movimentos = Arrays.asList(movimentoManual, movimento2);
 
-        when(movimentoManualInterface.buscar()).thenReturn(movimentos);
+        when(movimentoManualInterface.buscarTodos()).thenReturn(movimentos);
         when(movimentoManualAplicationMapper.toDTO(movimentoManual)).thenReturn(movimentoManualDTO);
         when(movimentoManualAplicationMapper.toDTO(movimento2)).thenReturn(movimentoDTO2);
 
@@ -192,7 +193,7 @@ class MovimentoManualServiceTest {
         assertEquals(11, resultado.get(1).getMes());
         assertEquals(1002L, resultado.get(1).getNumeroLancamento());
 
-        verify(movimentoManualInterface, times(1)).buscar();
+        verify(movimentoManualInterface, times(1)).buscarTodos();
         verify(movimentoManualAplicationMapper, times(2)).toDTO(any(MovimentoManual.class));
     }
 
@@ -200,7 +201,7 @@ class MovimentoManualServiceTest {
     @DisplayName("Deve retornar lista vazia quando não houver movimentos manuais")
     void deveRetornarListaVaziaQuandoNaoHouverMovimentosManuais() {
         // Arrange
-        when(movimentoManualInterface.buscar()).thenReturn(Arrays.asList());
+        when(movimentoManualInterface.buscarTodos()).thenReturn(Arrays.asList());
 
         // Act
         List<MovimentoManualDTO> resultado = movimentoManualService.listarMovimentosManuais();
@@ -209,7 +210,7 @@ class MovimentoManualServiceTest {
         assertNotNull(resultado);
         assertTrue(resultado.isEmpty());
 
-        verify(movimentoManualInterface, times(1)).buscar();
+        verify(movimentoManualInterface, times(1)).buscarTodos();
         verify(movimentoManualAplicationMapper, never()).toDTO(any(MovimentoManual.class));
     }
 
@@ -234,7 +235,7 @@ class MovimentoManualServiceTest {
                 .codigoProduto("PR03")
                 .codigoCosif("COSIF003")
                 .descricao("Movimento com valor zero")
-                .dataMovimento(LocalDate.now())
+                .dataMovimento(LocalDateTime.now())
                 .usuario("SYSTEM")
                 .valor(BigDecimal.ZERO)
                 .build();
@@ -283,7 +284,7 @@ class MovimentoManualServiceTest {
                 .codigoProduto("PR04")
                 .codigoCosif("COSIF004")
                 .descricao("Movimento com valor negativo")
-                .dataMovimento(LocalDate.now())
+                .dataMovimento(LocalDateTime.now())
                 .usuario("SYSTEM")
                 .valor(new BigDecimal("-500.00"))
                 .build();

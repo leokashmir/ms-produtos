@@ -7,9 +7,9 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface ProdutoCosifWebMapper {
+    @Mapping(target = "codigoProduto", source = "codigoProduto")
     @Mapping(target = "codigoCosif", source = "codigoCosif")
     @Mapping(target = "codigoClassificacao", source = "classificacao")
     @Mapping(target = "status", source = "status")
-    @Mapping(target = "possuiMovimentos", constant = "false")
     ProdutoCosifResponse toResponse(ProdutoCosifDTO produtoCosifDTO);
 }

@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "MOVIMENTO_MANUAL")
@@ -19,18 +20,16 @@ public class MovimentoManualEntity {
         @Id
         @Column(name = "DAT_MES", nullable = false)
         private Integer mes;
-
         @Id
         @Column(name = "DAT_ANO", nullable = false)
         private Integer ano;
-
         @Id
         @Column(name = "NUM_LANCAMENTO", nullable = false)
         private Long numeroLancamento;
-
+        @Id
         @Column(name = "COD_PRODUTO", length = 4, nullable = false)
         private String codigoProduto;
-
+        @Id
         @Column(name = "COD_COSIF", length = 11, nullable = false)
         private String codigoCosif;
 
@@ -38,7 +37,7 @@ public class MovimentoManualEntity {
         private String descricao;
 
         @Column(name = "DAT_MOVIMENTO", nullable = false )
-        private LocalDate dataMovimento;
+        private LocalDateTime dataMovimento;
 
         @Column(name = "COD_USUARIO", length = 15, nullable = false)
         private String usuario;

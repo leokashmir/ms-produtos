@@ -148,7 +148,7 @@ class ProdutoControllerTest {
     @DisplayName("Deve buscar produto por código com sucesso")
     void deveBuscarProdutoPorCodigoComSucesso() {
         // Arrange
-        when(produtoService.buscarProduto("PR01")).thenReturn(produtoDTO);
+        when(produtoService.buscarProdutoCodigo("PR01")).thenReturn(produtoDTO);
         when(produtoWebMapper.toResponse(produtoDTO)).thenReturn(response);
 
         // Act
@@ -161,7 +161,7 @@ class ProdutoControllerTest {
         assertEquals("PR01", resultado.getBody().codigo());
         assertEquals("Produto Teste Descrição", resultado.getBody().descricao());
 
-        verify(produtoService, times(1)).buscarProduto("PR01");
+        verify(produtoService, times(1)).buscarProdutoCodigo("PR01");
         verify(produtoWebMapper, times(1)).toResponse(produtoDTO);
     }
 
@@ -169,14 +169,14 @@ class ProdutoControllerTest {
     @DisplayName("Deve lançar exceção quando produto não for encontrado")
     void deveLancarExcecaoQuandoProdutoNaoForEncontrado() {
         // Arrange
-        when(produtoService.buscarProduto("PR99")).thenThrow(new NoSuchElementException("Produto não encontrado"));
+        when(produtoService.buscarProdutoCodigo("PR99")).thenThrow(new NoSuchElementException("Produto não encontrado"));
 
         // Act & Assert
         assertThrows(NoSuchElementException.class, () -> {
             produtoController.buscar("PR99");
         });
 
-        verify(produtoService, times(1)).buscarProduto("PR99");
+        verify(produtoService, times(1)).buscarProdutoCodigo("PR99");
         verify(produtoWebMapper, never()).toResponse(any(ProdutoDTO.class));
     }
 

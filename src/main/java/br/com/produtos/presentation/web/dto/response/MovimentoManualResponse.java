@@ -3,6 +3,7 @@ package br.com.produtos.presentation.web.dto.response;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Builder
 @Getter
@@ -18,4 +19,7 @@ public class MovimentoManualResponse {
         private Long numeroLancamento;
         private String descricao;
         private BigDecimal valor;
+        private LocalDate dataMovimento;
+        private String codigoCosif;
+        private String usuario;
 }

@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS MOVIMENTO_MANUAL (
                                                 COD_PRODUTO VARCHAR(4) NOT NULL,
                                                 COD_COSIF VARCHAR(11) NOT NULL,
                                                 DES_DESCRICAO VARCHAR(50) NOT NULL,
-                                                DAT_MOVIMENTO DATE NOT NULL,
+                                                DAT_MOVIMENTO TIMESTAMP NOT NULL,
                                                 COD_USUARIO VARCHAR(15) NOT NULL,
                                                 VAL_VALOR DECIMAL(18,2) NOT NULL,
                                                 DAT_CADASTRO TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

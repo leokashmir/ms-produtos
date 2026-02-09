@@ -53,7 +53,7 @@ public class ProdutoController {
         @GetMapping("/{codigo}")
         public ResponseEntity<ProdutoResponse> buscar(@PathVariable String codigo) {
 
-                ProdutoDTO produtoDTO = produtoService.buscarProduto(codigo);
+                ProdutoDTO produtoDTO = produtoService.buscarProdutoCodigo(codigo);
                 ProdutoResponse response = produtoWebMapper.toResponse(produtoDTO);
 
                 return ResponseEntity.status(HttpStatus.OK).body(response);

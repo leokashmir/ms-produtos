@@ -6,6 +6,8 @@ import java.util.List;
 
 
 public interface MovimentoManualInterface {
-        List<MovimentoManual> buscar();
+        List<MovimentoManual> buscarTodos();
         MovimentoManual salvar(MovimentoManual movimento);
+        MovimentoManual buscarPorAnoMes(Integer ano, Integer mes);
+        void excluirMovimentoManual(Integer ano, Integer mes, Long numeroLancamento, String codigoProduto, String codigoCosif);
 }

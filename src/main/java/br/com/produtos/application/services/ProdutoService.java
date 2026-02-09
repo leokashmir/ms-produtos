@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -53,9 +54,16 @@ public class ProdutoService {
                 return produtoAplicationMapper.toDTO(produto);
         }
 
-        public ProdutoDTO buscarProduto(String codigo) {
+        public ProdutoDTO buscarProdutoCodigo(String codigo) {
                 Produto produto = produtoInterface.buscarPorCodigo(codigo).orElseThrow();
                 return produtoAplicationMapper.toDTO(produto);
+        }
+
+        public List<ProdutoDTO> buscarProdutoPorListaDeCodigos(Set<String> codigos) {
+                List<Produto> produtos = produtoInterface.buscarProdutoPorListaDeCodigos(codigos).orElseThrow();
+                return produtos.stream()
+                        .map(produtoAplicationMapper::toDTO)
+                        .toList();
         }
 
         public List<ProdutoDTO> listarProdutos() {

@@ -1,28 +1,26 @@
 package br.com.produtos.domain.movimentomanual;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
+@Setter
 @Getter
 @AllArgsConstructor
 @Builder
 @EqualsAndHashCode(of = {"ano", "mes", "numeroLancamento"})
 public class MovimentoManual {
 
-        private final Integer mes;
-        private final Integer ano;
-        private final Long numeroLancamento;
-
-        private final String codigoProduto;
-        private final String codigoCosif;
-
-        private final String descricao;
-        private final LocalDate dataMovimento;
-        private final String usuario;
-        private final BigDecimal valor;
+        private  Integer mes;
+        private  Integer ano;
+        private  Long numeroLancamento;
+        private  String codigoProduto;
+        private  String codigoCosif;
+        private  String descricao;
+        private  String descricaoProduto;
+        private LocalDateTime dataMovimento;
+        private  String usuario;
+        private  BigDecimal valor;
 }

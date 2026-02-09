@@ -4,7 +4,9 @@ import br.com.produtos.domain.movimentomanual.MovimentoManual;
 import br.com.produtos.domain.movimentomanual.repository.MovimentoManualInterface;
 import br.com.produtos.infrastructure.persistence.adapter.MovimentoManualJpaRepository;
 import br.com.produtos.infrastructure.persistence.jpa.MovimentoManualEntity;
+import br.com.produtos.infrastructure.persistence.jpa.MovimentoManualId;
 import br.com.produtos.infrastructure.persistence.mapper.MovimentoManualMapper;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -19,7 +21,7 @@ public class MovimentoManualRepositoryImpl implements MovimentoManualInterface {
 
 
         @Override
-        public List<MovimentoManual> buscar() {
+        public List<MovimentoManual> buscarTodos() {
                 return jpaRepository.findAll()
                         .stream().map(movimentoManualMapper::toDomain).toList();
         }
@@ -30,4 +32,18 @@ public class MovimentoManualRepositoryImpl implements MovimentoManualInterface {
                 MovimentoManualEntity movimentoManual = jpaRepository.save(entity);
                 return movimentoManualMapper.toDomain(movimentoManual);
         }
+
+        @Override
+        public MovimentoManual buscarPorAnoMes(Integer ano, Integer mes) {
+                MovimentoManualEntity entity = jpaRepository.findTopByAnoAndMesOrderByNumeroLancamentoDesc(ano, mes).orElse(null);
+                return entity != null ? movimentoManualMapper.toDomain(entity) : null;
+        }
+
+        @Override @Transactional
+        public void excluirMovimentoManual(Integer ano, Integer mes, Long numeroLancamento, String codigoProduto, String codigoCosif) {
+                MovimentoManualId id = new MovimentoManualId(mes, ano, numeroLancamento, codigoProduto, codigoCosif);
+                jpaRepository.deleteById(id);
+        }
+
+
 }

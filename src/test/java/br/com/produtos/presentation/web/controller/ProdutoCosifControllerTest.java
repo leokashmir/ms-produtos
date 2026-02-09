@@ -57,10 +57,12 @@ class ProdutoCosifControllerTest {
                 .build();
 
         response = new ProdutoCosifResponse(
+                "PR09",
                 "COSIF123456",
                 "CLASS1",
-                "A",
-                false
+                "A"
+
+
         );
     }
 
@@ -74,7 +76,7 @@ class ProdutoCosifControllerTest {
                 .thenReturn(response);
 
         // Act
-        ResponseEntity<ProdutoCosifResponse> resultado = produtoCosifController.criar("PROD", request);
+        ResponseEntity<ProdutoCosifResponse> resultado = produtoCosifController.criar( request);
 
         // Assert
         assertNotNull(resultado);
@@ -83,7 +85,7 @@ class ProdutoCosifControllerTest {
         assertEquals("COSIF123456", resultado.getBody().codigoCosif());
         assertEquals("CLASS1", resultado.getBody().codigoClassificacao());
         assertEquals("A", resultado.getBody().status());
-        assertFalse(resultado.getBody().possuiMovimentos());
+
 
         verify(produtoCosifService, times(1)).criarProdutoCosif(any(ProdutoCosifDTO.class));
         verify(produtoCosifWebMapper, times(1)).toResponse(any(ProdutoCosifDTO.class));
@@ -101,10 +103,11 @@ class ProdutoCosifControllerTest {
                 .build();
 
         ProdutoCosifResponse response2 = new ProdutoCosifResponse(
+                "PR09,",
                 "COSIF789012",
                 "CLASS2",
-                "I",
-                true
+                "I"
+
         );
 
         List<ProdutoCosifDTO> dtos = Arrays.asList(produtoCosifDTO, dto2);
@@ -165,10 +168,11 @@ class ProdutoCosifControllerTest {
                 .build();
 
         ProdutoCosifResponse responseAtualizado = new ProdutoCosifResponse(
+                "PR09",
                 "COSIF999999",
                 "CLASS9",
-                "A",
-                false
+                "A"
+
         );
 
         when(produtoCosifService.atualizarProdutoCosif(eq("PROD"), eq("COSIF123456"), any(ProdutoCosifDTO.class)))

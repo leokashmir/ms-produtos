@@ -43,4 +43,9 @@ public class ProdutoCosifRepositoryImpl implements ProdutoCosifInterface {
                 ProdutoCosifEntity entity = produtoCosifRepository.findById(new ProdutoCosifId(produtoCodigo, cosifCodigo)).orElse(null);
                 return entity != null ? produtoCosifMapper.toDomain(entity) : null;
         }
+
+        @Override
+        public boolean buscarPorCodigoProdutoECodigoCosif(String codProduto, String codigoCosif) {
+                return produtoCosifRepository.findById(new ProdutoCosifId(codProduto, codigoCosif)).isPresent();
+        }
 }
