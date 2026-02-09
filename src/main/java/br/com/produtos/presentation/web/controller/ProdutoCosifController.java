@@ -21,61 +21,72 @@ import java.util.List;
 @Tag(name = "Produtos COSIF", description = "Operações relacionadas aos códigos COSIF dos produtos")
 public class ProdutoCosifController {
 
-    private final ProdutoCosifService produtoCosifService;
-    private final ProdutoCosifWebMapper produtoCosifWebMapper;
+        private final ProdutoCosifService produtoCosifService;
+        private final ProdutoCosifWebMapper produtoCosifWebMapper;
 
-    @PostMapping
-    public ResponseEntity<ProdutoCosifResponse> criar(
-            @Valid @RequestBody CosifRequest request) {
+        @PostMapping
+        public ResponseEntity<ProdutoCosifResponse> criar(
+                @Valid @RequestBody CosifRequest request) {
 
-        ProdutoCosifDTO dto = ProdutoCosifDTO.builder()
-                .codigoCosif(request.codigoCosif())
-                .classificacao(request.codigoClassificacao())
-                .status(Status.A)
-                .build();
+                ProdutoCosifDTO dto = ProdutoCosifDTO.builder()
+                        .codigoCosif(request.codigoCosif())
+                        .classificacao(request.codigoClassificacao())
+                        .status(Status.A)
+                        .build();
 
-        ProdutoCosifDTO produtoCosifDTO = produtoCosifService.criarProdutoCosif(dto);
-        ProdutoCosifResponse response = produtoCosifWebMapper.toResponse(produtoCosifDTO);
+                ProdutoCosifDTO produtoCosifDTO = produtoCosifService.criarProdutoCosif(dto);
+                ProdutoCosifResponse response = produtoCosifWebMapper.toResponse(produtoCosifDTO);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    }
+                return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        }
 
-    @GetMapping
-    public ResponseEntity<List<ProdutoCosifResponse>> buscar() {
+        @GetMapping
+        public ResponseEntity<List<ProdutoCosifResponse>> buscar() {
 
-        List<ProdutoCosifDTO> produtoCosifDTOs = produtoCosifService.listarProdutosCosif();
-        List<ProdutoCosifResponse> response = produtoCosifDTOs.stream()
-                .map(produtoCosifWebMapper::toResponse)
-                .toList();
+                List<ProdutoCosifDTO> produtoCosifDTOs = produtoCosifService.listarProdutosCosif();
+                List<ProdutoCosifResponse> response = produtoCosifDTOs.stream()
+                        .map(produtoCosifWebMapper::toResponse)
+                        .toList();
 
-        return ResponseEntity.status(HttpStatus.OK).body(response);
-    }
+                return ResponseEntity.status(HttpStatus.OK).body(response);
+        }
 
-    @PutMapping("/{codigoProduto}/{codigoCosif}")
-    public ResponseEntity<ProdutoCosifResponse> atualizar(
-            @PathVariable String codigoProduto,
-            @PathVariable String codigoCosif,
-            @Valid @RequestBody CosifRequest request) {
+        @GetMapping("/{codigoProduto}")
+        public ResponseEntity<List<ProdutoCosifResponse>> buscarPorIdProduto(@PathVariable String codigoProduto) {
 
-        ProdutoCosifDTO dto = ProdutoCosifDTO.builder()
-                .codigoProduto(codigoProduto)
-                .codigoCosif(request.codigoCosif())
-                .classificacao(request.codigoClassificacao())
-                .build();
+                List<ProdutoCosifDTO> produtoCosifDTOs = produtoCosifService.listarProdutosCosifPorCodigoProduto(codigoProduto);
+                List<ProdutoCosifResponse> response = produtoCosifDTOs.stream()
+                        .map(produtoCosifWebMapper::toResponse)
+                        .toList();
 
-        ProdutoCosifDTO produtoCosifDTO = produtoCosifService.atualizarProdutoCosif(codigoProduto, codigoCosif, dto);
-        ProdutoCosifResponse response = produtoCosifWebMapper.toResponse(produtoCosifDTO);
+                return ResponseEntity.status(HttpStatus.OK).body(response);
+        }
 
-        return ResponseEntity.status(HttpStatus.OK).body(response);
-    }
+        @PutMapping("/{codigoProduto}/{codigoCosif}")
+        public ResponseEntity<ProdutoCosifResponse> atualizar(
+                @PathVariable String codigoProduto,
+                @PathVariable String codigoCosif,
+                @Valid @RequestBody CosifRequest request) {
 
-    @DeleteMapping("/{codigoProduto}/{codigoCosif}")
-    public ResponseEntity<Void> deletar(
-            @PathVariable String codigoProduto,
-            @PathVariable String codigoCosif) {
+                ProdutoCosifDTO dto = ProdutoCosifDTO.builder()
+                        .codigoProduto(codigoProduto)
+                        .codigoCosif(request.codigoCosif())
+                        .classificacao(request.codigoClassificacao())
+                        .build();
 
-        produtoCosifService.deletarProdutoCosif(codigoProduto, codigoCosif);
+                ProdutoCosifDTO produtoCosifDTO = produtoCosifService.atualizarProdutoCosif(codigoProduto, codigoCosif, dto);
+                ProdutoCosifResponse response = produtoCosifWebMapper.toResponse(produtoCosifDTO);
 
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
-    }
+                return ResponseEntity.status(HttpStatus.OK).body(response);
+        }
+
+        @DeleteMapping("/{codigoProduto}/{codigoCosif}")
+        public ResponseEntity<Void> deletar(
+                @PathVariable String codigoProduto,
+                @PathVariable String codigoCosif) {
+
+                produtoCosifService.deletarProdutoCosif(codigoProduto, codigoCosif);
+
+                return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        }
 }

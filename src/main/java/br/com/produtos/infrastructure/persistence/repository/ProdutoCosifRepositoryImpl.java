@@ -48,4 +48,12 @@ public class ProdutoCosifRepositoryImpl implements ProdutoCosifInterface {
         public boolean buscarPorCodigoProdutoECodigoCosif(String codProduto, String codigoCosif) {
                 return produtoCosifRepository.findById(new ProdutoCosifId(codProduto, codigoCosif)).isPresent();
         }
+
+        @Override
+        public List<ProdutoCosif> buscarPorCodigoProduto(String codigoProduto) {
+                List<ProdutoCosifEntity> entities = produtoCosifRepository.findByCodigoProduto(codigoProduto);
+                return entities.stream()
+                        .map(produtoCosifMapper::toDomain)
+                        .toList();
+        }
 }

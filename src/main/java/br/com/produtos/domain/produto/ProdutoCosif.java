@@ -5,6 +5,7 @@ import lombok.*;
 @Setter
 @Getter
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
 @EqualsAndHashCode(of = {"codigoProduto", "codigoCosif"})
 public class ProdutoCosif {

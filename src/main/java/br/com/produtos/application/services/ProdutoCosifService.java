@@ -51,6 +51,19 @@ public class ProdutoCosifService {
                         .toList();
         }
 
+        public List<ProdutoCosifDTO> listarProdutosCosifPorCodigoProduto(String codigoProduto) {
+                List<ProdutoCosif> produtosCosif = produtoCosifInterface.buscarPorCodigoProduto(codigoProduto);
+
+                return produtosCosif.stream()
+                        .map(pc -> ProdutoCosifDTO.builder()
+                                .codigoProduto(pc.getCodigoProduto())
+                                .codigoCosif(pc.getCodigoCosif())
+                                .classificacao(pc.getClassificacao())
+                                .status(pc.getStatus())
+                                .build())
+                        .toList();
+        }
+
         public void deletarProdutoCosif(String produtoCodigo, String cosifCodigo) {
                 produtoCosifInterface.deletar(produtoCodigo, cosifCodigo);
         }
